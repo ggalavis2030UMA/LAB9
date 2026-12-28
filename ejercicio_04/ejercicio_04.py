@@ -5,7 +5,16 @@ Un catálogo contiene códigos numéricos ordenados de menor a mayor. Implementa
 una búsqueda binaria recursiva para localizar un código.
 
     def buscar_codigo(codigos, objetivo, izquierda, derecha):
-        pass
+        if izquierda > derecha:
+            return -1
+
+        medio = (izquierda + derecha) // 2
+
+        if codigos[medio] == objetivo:
+            return medio
+        if codigos[medio] > objetivo:
+            return buscar_codigo(codigos, objetivo, izquierda, medio - 1)
+        return buscar_codigo(codigos, objetivo, medio + 1, derecha)
 
 La función devuelve el índice del código si se encuentra, o -1 si no se
 encuentra. Si hay códigos repetidos, puedes devolver el índice de cualquiera de
@@ -39,25 +48,27 @@ def buscar_codigo(codigos, objetivo, izquierda, derecha):
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Cuáles son las dos situaciones en las que termina la búsqueda?
-#
+# Cuando se encuentra el objetivo o cuando izquierda supera a derecha.
 #
 # 2. ¿Por qué no debes incluir nuevamente la posición central en el
 #    siguiente intervalo?
-#
+# Porque ya se comprobó y no puede contener una coincidencia nueva si el
+# objetivo no estaba en ella.
 #
 # 3. Completa la traza buscando 300 en codigos. Si una llamada no llega a
 #    calcular el medio, escribe "—".
 #
 #    Llamada | Izquierda | Derecha | Medio | Decisión
 #    --------|-----------|---------|-------|---------
-#       1    |           |         |       |
-#       2    |           |         |       |
-#       3    |           |         |       |
-#       4    |           |         |       |
+#       1    |     0     |    6    |   3   |  415 > 300; derecha = 2
+#       2    |     0     |    2    |   1   |  205 < 300; izquierda = 2
+#       3    |     2     |    2    |   2   |  310 > 300; derecha = 1
+#       4    |     2     |    1    |   —   |  izquierda > derecha; devuelve -1
 #
 # 4. ¿Qué diferencia hay entre el progreso de esta función y el de
 #    contar_desde_limite()?
-#
+# buscar_codigo() reduce el intervalo a la mitad en cada llamada, mientras que
+# contar_desde_limite() avanza exactamente una posición por llamada.
 #
 
 
