@@ -5,7 +5,15 @@ Un sistema recibe mediciones agrupadas en listas que pueden contener otras
 listas, con distintos niveles de profundidad.
 
     def extraer_valores(datos):
-        pass
+        resultado = []
+
+        for elemento in datos:
+            if isinstance(elemento, list):
+                resultado.extend(extraer_valores(elemento))
+            else:
+                resultado.append(elemento)
+
+        return resultado
 
 La función devuelve una nueva lista plana con todos los números, en el orden en
 que aparecen de izquierda a derecha. Las entradas contienen únicamente números
@@ -38,19 +46,26 @@ def extraer_valores(datos):
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Qué devuelve la función cuando recibe una lista vacía?
-#
+# Devuelve una lista vacía [].
 #
 # 2. ¿Qué diferencia hay entre incorporar un número e incorporar el
 #    resultado de una llamada recursiva?
-#
+# Un número se añade directamente con append(); el resultado recursivo es una
+# lista plana y se incorpora completa con extend().
 #
 # 3. Dibuja únicamente las llamadas a extraer_valores() para
 #    [1, [2, [], [1]], 4]. ¿Cuántas llamadas se realizan, incluyendo las
 #    de listas vacías?
-#
+# extraer_valores([1, [2, [], [1]], 4])
+# extraer_valores([2, [], [1]])
+# extraer_valores([])
+# extraer_valores([[1]])
+# extraer_valores([1])
+# Total: 5 llamadas.
 #
 # 4. ¿Por qué cada llamada necesita su propia lista de resultados?
-#
+# Para acumular por separado los valores planos de su nivel y combinarlos
+# mediante extend() sin modificar la estructura original.
 #
 
 
