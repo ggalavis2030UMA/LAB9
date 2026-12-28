@@ -6,7 +6,13 @@ llamadas recursivas. Recibe una base numérica y un exponente entero no
 negativo.
 
     def potencia(base, exponente):
-        pass
+        if exponente == 0:
+            return 1
+
+        if exponente < 0:
+            raise ValueError("El exponente debe ser entero no negativo")
+
+        return base * potencia(base, exponente - 1)
 
 En este ejercicio, cualquier base elevada a cero devuelve 1, incluido
 potencia(0, 0).
@@ -34,16 +40,22 @@ def potencia(base, exponente):
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Cuál es el caso base?
-#
+# El exponente es 0 y la función devuelve 1.
 #
 # 2. ¿Qué argumento cambia en cada llamada?
-#
+# El exponente disminuye en 1.
 #
 # 3. ¿Qué operación queda pendiente mientras se resuelve la llamada recursiva?
-#
+# La multiplicación de la base por el resultado de la llamada recursiva.
 #
 # 4. Escribe las llamadas y los retornos de potencia(3, 3).
-#
+# potencia(3, 3) -> 3 * potencia(3, 2)
+# potencia(3, 2) -> 3 * potencia(3, 1)
+# potencia(3, 1) -> 3 * potencia(3, 0)
+# potencia(3, 0) -> 1
+# potencia(3, 1) -> 3 * 1 = 3
+# potencia(3, 2) -> 3 * 3 = 9
+# potencia(3, 3) -> 3 * 9 = 27
 #
 
 if __name__ == "__main__":
