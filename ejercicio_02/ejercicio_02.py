@@ -33,29 +33,38 @@ Restricciones
 
 def contar_desde_limite(valores, limite, i=0):
     """Cuenta desde la posición i hasta el final. Se asume 0 <= i <= len(valores)."""
-    pass
+    if i == len(valores):
+        return 0
+
+    resultado = 1 if valores[i] >= limite else 0
+    return resultado + contar_desde_limite(valores, limite, i + 1)
 
 
 def contar_desde_limite_iterativo(valores, limite):
     """Cuenta en la lista completa usando un ciclo."""
-    pass
+    contador = 0
+    for valor in valores:
+        if valor >= limite:
+            contador += 1
+    return contador
 
 
 # ---------------------------------------------------------------------
 # Preguntas de análisis (responde debajo de cada pregunta)
 # ---------------------------------------------------------------------
 # 1. ¿Qué representa el parámetro i?
-#
+# El índice del elemento que se va a procesar actualmente.
 #
 # 2. ¿Qué cantidad disminuye a medida que aumenta i?
-#
+# La cantidad de elementos que quedan por recorrer, es decir, len(valores) - i.
 #
 # 3. ¿Qué devuelve una llamada si el elemento actual no cumple la condición?
-#
+# Devuelve 0 para ese elemento y continúa contando con la llamada recursiva.
 #
 # 4. ¿Qué diferencia hay entre la información pendiente de la versión
 #    recursiva y la de la iterativa?
-#
+# En la recursiva queda pendiente en llamadas posteriores sumar el resultado; en la iterativa
+# se actualiza directamente el contador acumulado y no quedan llamadas pendientes.
 #
 
 
